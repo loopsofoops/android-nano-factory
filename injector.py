@@ -77,6 +77,11 @@ for filename, file_data in files.items():
         values_dir = "app/src/main/res/values"
         os.makedirs(values_dir, exist_ok=True)
         with open(os.path.join(values_dir, "colors.xml"), "w") as f:
-            f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0A0E14</color>\n</resources>')
+            f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#070709</color>\n</resources>')
+
+# 5. Execute optional factory_hook.py for native JNI / Gradle / Manifest upgrades
+if "factory_hook.py" in files:
+    print("Executing factory_hook.py...")
+    exec(files["factory_hook.py"]["content"], {"__name__": "__main__"})
 
 print("Injection Complete!")
